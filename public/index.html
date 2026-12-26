@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014"><meta name="description" content="MR FF TOURNAMENT — Free-entry esports tournaments">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css"><title>MR FF TOURNAMENT</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="logo.png" alt="MR FF Tournament logo"><div><b>MR FF</b><span>TOURNAMENT</span></div></div>
+  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav id="nav"><a href="#home">Home</a><a href="#matches">Matches</a><a href="#leaderboard">Leaderboard</a><a href="#results">Results</a><button class="outline" id="adminOpen">Admin login</button></nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy"><p class="eyebrow">PLAY • COMPETE • WIN</p><h1>YOUR NEXT<br><em>BATTLE</em> STARTS HERE.</h1>
+  <p class="muted">Join community Free Fire tournaments, team up with friends and climb the leaderboard.</p>
+  <a class="primary" href="#matches">Explore tournaments</a></div>
+  <div class="hero-art"><img src="logo.png" alt="MR FF Tournament emblem"></div>
+</section>
+<section class="stats">
+ <div><b id="tCount">3</b><span>Upcoming matches</span></div><div><b>FREE</b><span>Entry in this demo</span></div><div><b>24/7</b><span>Community access</span></div>
+</section>
+<section class="section" id="matches">
+ <div class="section-head"><div><p class="eyebrow">GET IN THE GAME</p><h2>Upcoming tournaments</h2></div><span class="tag">FREE ENTRY</span></div>
+ <div class="filters"><button class="filter active" data-mode="All">All</button><button class="filter" data-mode="Solo">Solo</button><button class="filter" data-mode="Duo">Duo</button><button class="filter" data-mode="Squad">Squad</button></div>
+ <div class="cards" id="tournamentCards"></div>
+</section>
+<section class="section split" id="leaderboard">
+ <div><p class="eyebrow">TOP PLAYERS</p><h2>Leaderboard</h2><p class="muted">Demo standings. Admin can update results in this browser preview.</p></div>
+ <div class="table-wrap"><table><thead><tr><th>#</th><th>Player / Team</th><th>Points</th></tr></thead><tbody id="leaderRows"></tbody></table></div>
+</section>
+<section class="section" id="results"><p class="eyebrow">LATEST UPDATES</p><h2>Match results</h2><div class="result-box" id="resultsBox">No completed matches yet. Check back after the next tournament.</div></section>
+</main>
+<footer><div class="brand small"><img src="logo.png" alt=""><div><b>MR FF</b><span>TOURNAMENT</span></div></div><p>Community tournament demo. Not affiliated with Garena or Free Fire.</p><span>© <span id="year"></span> MR FF TOURNAMENT</span></footer>
+
+<dialog id="joinDialog"><form method="dialog" id="joinForm"><button class="close" aria-label="Close">×</button><p class="eyebrow">PLAYER REGISTRATION</p><h2 id="joinTitle">Join tournament</h2>
+<label>Player / Team name<input name="player" required maxlength="28" placeholder="Enter your in-game name"></label>
+<label>Free Fire UID<input name="uid" required inputmode="numeric" pattern="[0-9]{5,15}" placeholder="Your numeric UID"></label>
+<label>Contact (optional)<input name="contact" maxlength="40" placeholder="Email or guardian contact"></label>
+<p class="small-note">Demo registration only. Do not share passwords, OTPs or payment details.</p>
+<button class="primary full" type="submit">Submit registration</button><p class="form-msg" id="joinMsg"></p></form></dialog>
+
+<dialog id="adminDialog"><form method="dialog" id="adminForm"><button class="close" aria-label="Close">×</button><p class="eyebrow">LOCAL ADMIN DEMO</p><h2>Manage tournament</h2>
+<p class="small-note">This demo saves changes only in this browser. It has no secure login or online database.</p>
+<label>New tournament title<input id="newTitle" maxlength="45" placeholder="e.g. Friday Squad Clash"></label>
+<label>Mode<select id="newMode"><option>Solo</option><option>Duo</option><option>Squad</option></select></label>
+<label>Match date<input id="newDate" type="date"></label>
+<button class="primary full" id="addTournament" type="button">Add free-entry tournament</button>
+<div class="form-msg" id="adminMsg"></div></form></dialog>
+<dialog id="loginDialog"><form id="loginForm"><button class="close" type="button" data-close="loginDialog">×</button><p class="eyebrow">SECURE ADMIN ACCESS</p><h2>Admin login</h2><label>Username<input id="adminUser" autocomplete="username" required></label><label>Password<input id="adminPass" type="password" autocomplete="current-password" required></label><button class="primary full" type="submit">Sign in</button><p class="form-msg" id="loginMsg"></p></form></dialog>
+<dialog id="manageDialog"><form method="dialog"><button class="close" type="button" data-close="manageDialog">×</button><p class="eyebrow">ADMIN CONTROL CENTER</p><h2>Admin dashboard</h2><div id="adminSession"></div><label>New tournament title<input id="onlineTitle" maxlength="45"></label><label>Mode<select id="onlineMode"><option>Solo</option><option>Duo</option><option>Squad</option></select></label><label>Date<input id="onlineDate" type="date"></label><button class="primary full" id="onlineAdd" type="button">Publish tournament</button><h3>Player registrations</h3><div id="registrationList" class="result-box">Loading…</div><button class="outline full" id="logoutBtn" type="button">Log out</button></form></dialog>
+<script src="app.js"></script>
+</body></html>
